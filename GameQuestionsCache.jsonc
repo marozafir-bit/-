@@ -1,0 +1,32 @@
+{
+  "name": "GameQuestionsCache",
+  "type": "object",
+  "properties": {
+    "game": {
+      "type": "string",
+      "description": "Game id: word, wordwizard, truefalse, memorybridge"
+    },
+    "lang": {
+      "type": "string",
+      "description": "Language code (el, en, de, fr, es, it, pt)"
+    },
+    "items": {
+      "type": "array",
+      "description": "Array of question objects for the game (schema varies per game)",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "fetched_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the questions were generated"
+    }
+  },
+  "required": [
+    "game",
+    "lang",
+    "items"
+  ]
+}
